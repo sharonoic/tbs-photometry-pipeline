@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""
-One-command transient photometry: plate solve -> pick ref stars -> aperture photometry -> magnitudes.
 
-Run inside the target directory:
-    python3 /store1/schan/scripts/run_phot.py --ra 97.991138 --dec -64.088759
-
-Keep run_phot.py, ABIRLv2_fixed.py and apiEx.py together in one folder.
-The filter is read from the file name: at2026anfy_261215I.fits -> I
-
-Makes:  solved/       plate-solved frames (*.new)
-        all.reg       target + ref stars; edit in DS9 and rerun if you like (target stays first)
-        phot_out/     phot-* and mags-* files from ABIRLv2
-        results.csv   one line per frame
-        ref_check.csv how well each ref star agrees with the others
-"""
 import argparse, contextlib, csv, glob, io, os, re, shutil, subprocess, sys, time, warnings
 import numpy as np
 from astropy.coordinates import SkyCoord
